@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ಶಾಲಾ ಪಂಚಾಂಗ 2026-27</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Noto Sans Kannada',sans-serif;
+}
+
+body{
+background:#edf2f7;
+padding:10px;
+}
+
+.main{
+width:210mm;
+margin:auto;
+}
+
+/* TOP */
+
+.top-box{
+background:#fff;
+padding:10px;
+border:2px solid #1565c0;
+margin-bottom:10px;
+}
+
+.school-name{
+width:100%;
+padding:10px;
+font-size:24px;
+font-weight:bold;
+text-align:center;
+border:2px solid #1565c0;
+margin-bottom:8px;
+color:#0d47a1;
+}
+
+.title{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#0d47a1;
+margin-bottom:10px;
+}
+
+.info{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px;
+}
+
+.info input{
+padding:8px;
+border:1px solid #1976d2;
+font-size:13px;
+}
+
+/* PAGE */
+
+.page{
+width:210mm;
+height:297mm;
+background:#fff;
+padding:5mm;
+margin-bottom:10px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:5px;
+page-break-after:always;
+border:2px solid #000;
+}
+
+/* MONTH */
+
+.month-box{
+border:1px solid #000;
+overflow:hidden;
+}
+
+.month-title{
+background:#1565c0;
+color:#fff;
+padding:6px;
+font-size:18px;
+text-align:center;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#1976d2;
+color:#fff;
+padding:4px;
+font-size:11px;
+border:1px solid #fff;
+}
+
+td{
+border:1px solid #888;
+padding:2px;
+height:24px;
+font-size:10px;
+vertical-align:top;
+}
+
+.date{
+width:32px;
+text-align:center;
+font-weight:bold;
+background:#f3f3f3;
+}
+
+.week{
+width:38px;
+text-align:center;
+font-weight:bold;
+}
+
+textarea{
+width:100%;
+height:20px;
+border:none;
+outline:none;
+resize:none;
+font-size:10px;
+font-family:'Noto Sans Kannada',sans-serif;
+background:transparent;
+}
+
+.sunday{
+background:#ffd9d9 !important;
+color:#c00000;
+font-weight:bold;
+}
+
+.print-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#0d47a1;
+color:#fff;
+border:none;
+padding:12px 25px;
+font-size:18px;
+border-radius:40px;
+cursor:pointer;
+z-index:999;
+}
+
+.note{
+text-align:center;
+font-size:14px;
+font-weight:bold;
+color:#c00000;
+margin-top:8px;
+}
+
+/* PRINT */
+
+@page{
+size:A4 portrait;
+margin:5mm;
+}
+
+@media print{
+
+body{
+background:#fff;
+padding:0;
+}
+
+.print-btn{
+display:none;
+}
+
+.page{
+margin:0;
+border:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<!-- TOP -->
+
+<div class="top-box">
+
+<input type="text"
+placeholder="ಇಲ್ಲಿ ಶಾಲೆಯ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ"
+class="school-name">
+
+<div class="title">
+ಶಾಲಾ ಪಂಚಾಂಗ 2026-27
+</div>
+
+<div class="info">
+
+<input type="text" placeholder="ಕ್ಲಸ್ಟರ್">
+<input type="text" placeholder="ತಾಲ್ಲೂಕು">
+<input type="text" placeholder="ಜಿಲ್ಲೆ">
+<input type="text" placeholder="ಮನೋಹರ‌ ಆರ್ ಕೆ.ಜಿ.ಎಫ್">
+
+</div>
+
+</div>
+
+<!-- CALENDAR -->
+
+<div id="calendar"></div>
+
+<div class="note">
+ಭಾನುವಾರಗಳನ್ನು ಕೆಂಪು ಬಣ್ಣದಲ್ಲಿ Highlight ಮಾಡಲಾಗಿದೆ
+</div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">
+🖨️ PRINT
+</button>
+
+<script>
+
+const months = [
+
+{ name:"ಮೇ 2026", days:31, start:5 },
+{ name:"ಜೂನ್ 2026", days:30, start:1 },
+
+{ name:"ಜುಲೈ 2026", days:31, start:3 },
+{ name:"ಆಗಸ್ಟ್ 2026", days:31, start:6 },
+
+{ name:"ಸೆಪ್ಟೆಂಬರ್ 2026", days:30, start:2 },
+{ name:"ಅಕ್ಟೋಬರ್ 2026", days:31, start:4 },
+
+{ name:"ನವೆಂಬರ್ 2026", days:30, start:0 },
+{ name:"ಡಿಸೆಂಬರ್ 2026", days:31, start:2 },
+
+{ name:"ಜನವರಿ 2027", days:31, start:5 },
+{ name:"ಫೆಬ್ರವರಿ 2027", days:28, start:1 },
+
+{ name:"ಮಾರ್ಚ್ 2027", days:31, start:1 },
+{ name:"ಏಪ್ರಿಲ್ 2027", days:30, start:4 }
+
+];
+
+const week = [
+"ಭಾನು",
+"ಸೋಮ",
+"ಮಂಗಳ",
+"ಬುಧ",
+"ಗುರು",
+"ಶುಕ್ರ",
+"ಶನಿ"
+];
+
+const notes = {
+
+/* MAY */
+
+"ಮೇ 2026":{
+
+1:"ಬೇಸಿಗೆ ರಜೆ",
+2:"ಬೇಸಿಗೆ ರಜೆ",
+3:"ಬೇಸಿಗೆ ರಜೆ",
+4:"ಬೇಸಿಗೆ ರಜೆ",
+5:"ಬೇಸಿಗೆ ರಜೆ",
+6:"ಬೇಸಿಗೆ ರಜೆ",
+7:"ಬೇಸಿಗೆ ರಜೆ",
+8:"ಬೇಸಿಗೆ ರಜೆ",
+9:"ಬೇಸಿಗೆ ರಜೆ",
+10:"ಬೇಸಿಗೆ ರಜೆ",
+11:"ಬೇಸಿಗೆ ರಜೆ",
+12:"ಬೇಸಿಗೆ ರಜೆ",
+13:"ಬೇಸಿಗೆ ರಜೆ",
+14:"ಬೇಸಿಗೆ ರಜೆ",
+15:"ಬೇಸಿಗೆ ರಜೆ",
+16:"ಬೇಸಿಗೆ ರಜೆ",
+17:"ಬೇಸಿಗೆ ರಜೆ",
+18:"ಬೇಸಿಗೆ ರಜೆ",
+19:"ಬೇಸಿಗೆ ರಜೆ",
+20:"ಬೇಸಿಗೆ ರಜೆ",
+21:"ಬೇಸಿಗೆ ರಜೆ",
+22:"ಬೇಸಿಗೆ ರಜೆ",
+23:"ಬೇಸಿಗೆ ರಜೆ",
+24:"ಬೇಸಿಗೆ ರಜೆ",
+25:"ಬೇಸಿಗೆ ರಜೆ",
+26:"ಬೇಸಿಗೆ ರಜೆ",
+27:"ಬೇಸಿಗೆ ರಜೆ",
+28:"ಬೇಸಿಗೆ ರಜೆ",
+29:"ಶಾಲೆ ಪ್ರಾರಂಭ",
+30:"ಮಕ್ಕಳ ದಾಖಲಾತಿಗಳು & ಶಾಲಾ ಪಾಂರಭೋತ್ಸವ",
+31:"ಸರ್ಕಾರಿ ರಜೆ"
+
+
+},
+
+/* JUNE */
+
+"ಜೂನ್ 2026":{
+
+1:"ಸೇತುಬಂಧ ಆರಂಭ",
+2:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+3:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+4:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+5:"ಪರಿಸರ ದಿನಾಚರಣೆ",
+6:"ಸೇತುಬಂಧ ಪರಿಹಾರ ಬೋಧನೆ",
+7:"ಶಾಲೆಗೆ ರಜೆ",
+8:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+9:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+10:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+11:"ವಿಶ್ವ ಜನಸಂಖ್ಯಾ ದಿನ ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+12:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+13:"ಸೇತುಬಂಧ ಪೂರ್ವ ಪರೀಕ್ಷೆ",
+14:"ಸೇತುಬಂಧ ಆರಂಭ",
+15:"ಸೇತುಬಂಧ ಸಾಫಲ್ಯ ಪರೀಕ್ಷೆ",
+16:"ಸೇತುಬಂಧ ಸಾಫಲ್ಯ ಪರೀಕ್ಷೆ",
+17:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+18:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+19:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+20:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+21:"ವಿಶ್ವ ಯೋಗ ದಿನ",
+22:"ಸ್ಯಾಪ್ ತಯಾರಿಕೆ",
+23:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+24:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+25:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+26:"ಮೊಹರಂ ಕಡೇ ದಿನ",
+27:"ರಸಪ್ರಶ್ನೆ/ ವಿಜ್ಞಾನ ",
+28:"ರಜೆ",
+29:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+30:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ",
+31:"ಪಠ್ಯವಸ್ತು ಬೋಧನೆ"
+
+},
+
+/* AUGUST */
+
+"ಆಗಸ್ಟ್ 2026":{
+
+15:"ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ"
+
+},
+
+/* NOVEMBER */
+
+"ನವೆಂಬರ್ 2026":{
+
+1:"ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ"
+
+},
+
+/* JANUARY */
+
+"ಜನವರಿ 2027":{
+
+14:"ಮಕರ ಸಂಕ್ರಾಂತಿ",
+26:"ಗಣರಾಜ್ಯೋತ್ಸವ"
+
+},
+
+/* MARCH */
+
+"ಮಾರ್ಚ್ 2027":{
+
+8:"ಮಹಿಳಾ ದಿನಾಚರಣೆ"
+
+},
+
+/* APRIL */
+
+"ಏಪ್ರಿಲ್ 2027":{
+
+14:"ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ"
+
+}
+
+};
+
+const cal = document.getElementById("calendar");
+
+for(let p=0; p<months.length; p+=2){
+
+let page = document.createElement("div");
+page.className="page";
+
+for(let m=p; m<p+2; m++){
+
+if(months[m]){
+
+let mon = months[m];
+
+let box = document.createElement("div");
+box.className="month-box";
+
+let html=`
+
+<div class="month-title">
+${mon.name}
+</div>
+
+<table>
+
+<tr>
+<th>ದಿನಾಂಕ</th>
+<th>ವಾರ</th>
+<th>ಮಾಹಿತಿ</th>
+</tr>
+`;
+
+for(let d=1; d<=mon.days; d++){
+
+let w=(mon.start+d-1)%7;
+
+let sunday=w===0 ? "sunday" : "";
+
+let text="ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ";
+
+if(notes[mon.name] && notes[mon.name][d]){
+text=notes[mon.name][d];
+}
+
+html+=`
+
+<tr>
+
+<td class="date">
+${d}
+</td>
+
+<td class="week ${sunday}">
+${week[w]}
+</td>
+
+<td class="${sunday}">
+<textarea>${text}</textarea>
+</td>
+
+</tr>
+
+`;
+
+}
+
+html+=`</table>`;
+
+box.innerHTML=html;
+
+page.appendChild(box);
+
+}
+
+}
+
+cal.appendChild(page);
+
+}
+
+</script>
+
+</body>
+</html>
